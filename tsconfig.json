@@ -1,0 +1,26 @@
+{
+  "extends": "$app/tsconfig",
+  "include": [
+    "src",
+    "*"
+  ],
+  "exclude": [
+    "src/service-worker"
+  ],
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "strict": true,
+    "types": [
+      "$app/types",
+      "node"
+    ],
+    "paths": {
+      "#lib": [
+        "./src/lib"
+      ],
+      "#lib/*": [
+        "./src/lib/*"
+      ]
+    }
+  }
+}

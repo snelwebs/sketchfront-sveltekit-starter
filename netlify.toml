@@ -1,0 +1,10 @@
+# Netlify: reads the live website on every build (npm run fetch), then builds the static site into dist/.
+# Set SKETCHFRONT_SITE (the website's address) under Site configuration → Environment variables, and, if the website
+# requires a content key, SKETCHFRONT_CONTENT_KEY there too (never in this file). Optional: SITE_URL.
+# Automatic builds: create a build hook and add it in the Sketchfront admin panel (Developer Access → Automatic builds).
+[build]
+  command = "npm run fetch && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

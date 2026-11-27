@@ -1,0 +1,10 @@
+# statichost.eu (Stockholm, European infrastructure throughout): installs the packages, reads the live website on every
+# build (npm run fetch), then builds the static site into dist/. In the dashboard choose Docker (not a preset) with the
+# same image and command, or keep this file: it overrides the dashboard.
+# Set SKETCHFRONT_SITE (the website's address) in the dashboard's environment variables, and, if the website requires
+# a content key, SKETCHFRONT_CONTENT_KEY there too (never in this file). Optional: SITE_URL.
+# Automatic builds: add https://builder.statichost.eu/<your site name> in the Sketchfront admin panel
+# (Developer Access → Automatic builds).
+image: node:22
+command: npm ci && npm run fetch && npm run build
+public: dist

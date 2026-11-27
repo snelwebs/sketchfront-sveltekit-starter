@@ -1,0 +1,589 @@
+{
+  "$comment": "Template contracts: what each section component shows (docs/TEMPLATE_GUIDE.md). Keys: a section type (BY_TYPE), a layout name (BY_LAYOUT) or \"generic\". Field words as Sketchfront's own layout contracts. section: title, subtitle, description (shortDesc), details (fullDesc), image, links (linkGroups), facts (textGroups), items (subMenu), form. items: the item fields shown; \"a|b\" shows a, or b when a is empty. requiresAny: leave the whole section out when none of these has content. What a component does not show is rendered below it by Extras (subtitle, description, details, facts, links, items). npm run check:content checks it.",
+  "headers": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "image",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "about_or_contacts": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "content": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items"
+    ],
+    "items": [
+      "title",
+      "details|description"
+    ],
+    "requiresAny": []
+  },
+  "cta": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "faq": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "details|description"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "features_or_services": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "form": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "facts",
+      "form"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "how_does_works": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "logo_clouds_stats": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "facts",
+      "items"
+    ],
+    "items": [
+      "title",
+      "image",
+      "subtitle|description"
+    ],
+    "requiresAny": [
+      "items",
+      "facts"
+    ]
+  },
+  "portfolio_or_projects": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "tabs": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "details|description",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "teams": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "testimonials_or_reviews": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "generic": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "facts",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "cta/card": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "cta/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "about_or_contacts/story": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "facts",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "links"
+    ],
+    "requiresAny": []
+  },
+  "teams/cards": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "how_does_works/timeline": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "how_does_works/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "features_or_services/rows": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "facts",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": []
+  },
+  "features_or_services/icons": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "facts",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": []
+  },
+  "testimonials_or_reviews/featured": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "testimonials_or_reviews/list": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "headers/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "headers/centered": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "headers/cards": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "faq/columns": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "details|description"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "faq/split": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "facts",
+      "links",
+      "image",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "details|description"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "logo_clouds_stats/band": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "facts",
+      "items",
+      "links"
+    ],
+    "items": [
+      "title",
+      "image",
+      "subtitle|description"
+    ],
+    "requiresAny": [
+      "items",
+      "facts"
+    ]
+  },
+  "portfolio_or_projects/rows": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "items",
+      "facts",
+      "links"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "content/aside": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "details|description"
+    ],
+    "requiresAny": []
+  },
+  "content/note": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "items"
+    ],
+    "items": [
+      "title",
+      "description|details"
+    ],
+    "requiresAny": []
+  },
+  "form/centered": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "facts",
+      "form"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "form/photo": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "facts",
+      "image",
+      "form"
+    ],
+    "items": [],
+    "requiresAny": []
+  }
+}
