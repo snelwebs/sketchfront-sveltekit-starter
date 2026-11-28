@@ -205,7 +205,7 @@ Any host that runs `npm run fetch && npm run build` and serves `dist/`:
 |---|---|
 | **Vercel** | Import the repository (framework SvelteKit). Build command `npm run fetch && npm run build`, output `dist`. Environment variables `SKETCHFRONT_SITE`, `SITE_URL` (and `SKETCHFRONT_CONTENT_KEY`, if needed). Build hook: Settings → Git → Deploy Hooks |
 | **Netlify** | Import the repository; `netlify.toml` sets the build. Environment variables as above. Build hook: Site configuration → Build & deploy → Build hooks |
-| **Cloudflare Pages** | Workers & Pages → Create → **Continue to Pages** → connect the repository, framework preset None. Build command `npm run fetch && npm run build`, output `dist`, environment `NODE_VERSION=22` and the variables above. Build hook: Settings → Builds → Deploy hooks |
+| **Cloudflare Pages** | Workers & Pages → Create → **Continue to Pages** → connect the repository, framework preset None. Build command `npm run fetch && npm run build`, output `dist`, environment `NODE_VERSION=22.23.5` (or leave it out: the starter's `.node-version` says the same; Cloudflare's "22" can be an older Node 22 than the build needs) and the variables above. Build hook: Settings → Builds → Deploy hooks |
 | **statichost.eu** (EU) | Connect the repository; `statichost.yml` sets the build (`node:22`, `npm ci && npm run fetch && npm run build`, `dist`). In the dashboard choose Docker, not a preset. Variables as above. Build hook: `https://builder.statichost.eu/<site name>` |
 | **Any host** | Build locally or in CI, then upload `dist/` |
 
