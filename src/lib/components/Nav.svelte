@@ -6,6 +6,9 @@
    */
   import type { Json, LanguageLink, SiteView } from '#lib/shared/types';
   import { pageHref, text } from '#lib/shared/content';
+  import { template } from '#lib/templates/active';
+  import AppearanceSelect from './AppearanceSelect.svelte';
+  import { adaptiveNav } from '#lib/templates/adaptive-nav';
 
   let { site, current, languages }: { site: SiteView; current: string; languages: LanguageLink[] } = $props();
   const KIND: Record<string, string> = { page: 'page', 'sub-page': 'page', collection: 'collection', 'collection-category': 'category' };
@@ -22,9 +25,12 @@
         .filter((child) => child.showInNavigation === 'yes' && addressOf(child))
         .map((child) => ({ title: text(child.title), address: addressOf(child)! })),
     })));
+  // A template's adaptiveNav: the menu row only when it fits (measured in the browser, after hydration).
+  let header: HTMLElement;
+  $effect(() => (template.adaptiveNav ? adaptiveNav(header) : undefined));
 </script>
 
-<header class="site-header">
+<header class="site-header" bind:this={header}>
   <div class="container nav-bar">
     <a class="brand" href={pageHref(site.prefix || '/')}>
       {#if site.settings.siteLogo}<img src={site.settings.siteLogo} alt={siteName} height="40" />{:else}{siteName}{/if}
@@ -57,6 +63,7 @@
           {/each}
         </ul>
       {/if}
+      {#if template.appearanceControl}<AppearanceSelect />{/if}
     </nav>
   </div>
 </header>

@@ -1,0 +1,117 @@
+{
+  "$comment": "What each Yoga Studio section component shows (the starter's docs/TEMPLATE_GUIDE.md, section 3), by the key in template.ts. Whatever a component does not show is drawn below it by the starter's Extras; requiresAny leaves a list section without content out.",
+  "headers": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "items": [],
+    "requiresAny": []
+  },
+  "features_or_services": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "items",
+      "links",
+      "facts"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "image",
+      "links",
+      "facts"
+    ],
+    "requiresAny": []
+  },
+  "how_does_works": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "details",
+      "links",
+      "image",
+      "items"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "testimonials_or_reviews": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items",
+      "image"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  },
+  "logo_clouds_stats": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "facts",
+      "items",
+      "image"
+    ],
+    "items": [
+      "title",
+      "image",
+      "subtitle|description"
+    ],
+    "requiresAny": [
+      "items",
+      "facts"
+    ]
+  },
+  "teams": {
+    "section": [
+      "title",
+      "subtitle",
+      "description",
+      "items",
+      "links",
+      "image"
+    ],
+    "items": [
+      "title",
+      "subtitle",
+      "description|details",
+      "image",
+      "facts",
+      "links"
+    ],
+    "requiresAny": [
+      "items"
+    ]
+  }
+}

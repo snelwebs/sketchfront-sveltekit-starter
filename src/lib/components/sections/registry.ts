@@ -1,7 +1,8 @@
 /**
  * Which component draws a section. First found: BY_LAYOUT[layoutName] (a design of your own for one of the website's
- * layouts, e.g. "FeaturesStyle20"), the layout's design variant (variants.json → BY_VARIANT), BY_TYPE[subsectionType],
- * Generic.
+ * layouts, e.g. "FeaturesStyle20"), the selected template package's component (by layout name, mapped variant or
+ * section type: src/lib/templates/active.ts; its contracts in its section-contracts.json), the layout's design variant
+ * (variants.json → BY_VARIANT), BY_TYPE[subsectionType], Generic.
  *
  * Every component has a contract in contracts.json (same key): what it shows. The section is left out when the
  * contract requires content it does not have (requiresAny), as Sketchfront's own website does; Section.svelte then writes
@@ -48,6 +49,7 @@ import FormCentered from './variants/FormCentered.svelte';
 import FormPhoto from './variants/FormPhoto.svelte';
 import variantMap from './variants.json';
 import contracts from './contracts.json';
+import { template } from '#lib/templates/active';
 
 /** A section component: takes { section, site }. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -110,6 +112,13 @@ export function chooseSection(section: Json) {
   const type = String(section.subsectionType || 'generic');
   const layout = String(section.layoutName || 'default');
   const variant = VARIANTS[layout.toLowerCase()];
+  const packaged = template.sections ?? {};
+  const packageKey = BY_LAYOUT[layout] ? undefined : [layout, variant, type].find((candidate) => candidate && packaged[candidate]);
+  if (packageKey) {
+    const contract = template.sectionContracts![packageKey]!;
+    const show = !contract.requiresAny.length || contract.requiresAny.some((field) => has(section, field));
+    return { type, layout, key: `${template.id}:${packageKey}`, component: packaged[packageKey]!, contract, show };
+  }
   const key = BY_LAYOUT[layout] ? layout : variant && BY_VARIANT[variant] ? variant : BY_TYPE[type] ? type : 'generic';
   const component = BY_LAYOUT[layout] ?? BY_VARIANT[key] ?? BY_TYPE[type] ?? Generic;
   const contract = CONTRACTS[key];

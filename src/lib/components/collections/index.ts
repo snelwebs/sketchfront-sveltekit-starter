@@ -13,6 +13,7 @@ import Gallery from './Gallery.svelte';
 import Faq from './Faq.svelte';
 import People from './People.svelte';
 import Testimonials from './Testimonials.svelte';
+import { template } from '#lib/templates/active';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type EntriesComponent = Component<{ entries: Json[]; site: SiteView; kind: 'entry' | 'page-entry' }, any, any>;
@@ -37,6 +38,11 @@ export function familyContract(family: string): { template: string; opens: 'page
   return families[family] ?? families.default!;
 }
 
+/**
+ * First found: your own design (BY_FAMILY), the selected template package's design for the family (only for families
+ * whose entries open on their own page: inline families keep the starter's FAQ and testimonials), the contract's template.
+ */
 export function chooseEntries(family = ''): EntriesComponent {
-  return BY_FAMILY[family] ?? BY_TEMPLATE[familyContract(family).template] ?? Cards;
+  const packaged = familyContract(family).opens === 'page' ? template.collections?.[family] : undefined;
+  return BY_FAMILY[family] ?? packaged ?? BY_TEMPLATE[familyContract(family).template] ?? Cards;
 }

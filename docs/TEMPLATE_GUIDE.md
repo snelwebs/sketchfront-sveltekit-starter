@@ -57,7 +57,9 @@ Not content: `placeholder.png` photos, the placeholder titles "Title", "Subtitle
 ### How a template is chosen
 
 1. A design of its own for the section's `layoutName` (one of the website's designs, e.g. `FeaturesStyle20`).
-2. Hugo only: a template package's choice (`partials/design/section-template.html` returns a partial path, or "").
+2. A template package's choice. Hugo: `partials/design/section-template.html` returns a partial path, or "". SvelteKit
+   (as Next.js and Angular): the selected package's component for the layout name, the mapped variant or the section
+   type (`sketchfront.template.json`; `docs/TEMPLATE_PACKAGES.md`).
 3. The layout's **design variant** (below).
 4. The template for the section's `subsectionType`.
 5. The generic template.
@@ -248,6 +250,16 @@ A package is a Hugo theme in `themes/<name>/` selected with `theme = "<name>"`. 
 A package follows every rule in this guide: no business text, nothing missing, empty left out, both colour schemes.
 Website settings that are content (name, contact details, menu, forms, languages) always come from the API.
 
+### Template packages (SvelteKit)
+
+A package is a directory, `templates/<name>/`, selected in `sketchfront.template.json` (`"template": "./templates/<name>"`)
+or with `SKETCHFRONT_TEMPLATE`, as in the Next.js, Astro and Angular starters. It has `package.json` (`"sketchfront":
+{ "framework": "sveltekit", "templateApi": 1 }`), `template.ts` (section components by layout name, variant or type;
+collection designs by family; `appearanceControl`), `section-contracts.json` (**a contract for every section
+component**: the build stops without one), `styles.css`, `.svelte` components, and imports only from
+`@sketchfront/sveltekit`. The same `theme` object overrides single CMS colours. Details, the included Yoga Studio package
+and the checks (`npm run check:template`): [TEMPLATE_PACKAGES.md](TEMPLATE_PACKAGES.md).
+
 ## 9. Checks
 
 ```bash
@@ -271,3 +283,53 @@ or buttons), one with collections and categories, one with two languages.
 - [ ] Works with 1, 2, 3, 4, 6 and 9 items, long and short texts, with and without photos.
 - [ ] Light and dark, phone and desktop, keyboard and screen reader.
 - [ ] `npm run build`, `npm run check` and `npm run check:content` pass on several websites.
+
+## 11. Designing and reviewing a complete business template
+
+### Keep the starter reusable
+
+Treat the starter as the foundation a customer can extend. Keep business-specific components, layouts,
+styles, assets, and their contracts in a selectable template where the starter supports packages. Give each
+package an independent source and version. Group variants by business type so a customer can compare two
+designs on the same website, switch or return to the default, and copy a version’s source for deeper
+customization. When package selection is introduced, use the framework’s native distribution mechanism.
+The same design can have separate implementations for different frameworks.
+
+Preview the default and each candidate from the same unmodified snapshot, with separate build outputs or
+local preview URLs. Confirm the selected package is actually active in the preview. Document how dev and
+static previews pick up selection changes, and test changes to both the selection and the selected package
+source wherever watch mode is supported. A design switch preserves CMS schema, content, identifiers, routes,
+localized links, and forms. A package that omits an override falls back to the starter renderer.
+
+### Give the design its own appearance
+
+Use the CMS theme as input. A complete template can choose its own background surfaces, typography scale,
+section composition, SVG decoration, and motion. It should produce a different layout as well as a different
+visual treatment. Apply local palette overrides as a partial layer over CMS settings when the starter supports
+them. Omitted values inherit from the CMS. A visitor’s appearance choice can override light or dark mode and
+should keep the resolved palette. Where a header control is provided, support the site default, Light, and
+Dark, and verify that the browser remembers the choice and can reset it.
+
+Make decorative SVGs inaccessible to assistive technology and keep essential information available without
+animation. Respect reduced motion, keep keyboard focus visible, and check contrast on tinted surfaces,
+photos, active links, and buttons in both modes.
+
+### Check the whole site, including the transitions between sections
+
+- Give each section deliberate top and bottom padding. Use a small set of responsive spacing values across
+  routes. Check banner-to-content, adjacent sections, sidebar frames, calls to action, and footer transitions.
+  Avoid stacking a wrapper’s outer gap on top of a section’s own padding. Check internal spacing separately,
+  particularly between a service introduction, its items, and the next section.
+- Keep CMS navigation in order with real links. Give top-entry links breathing room and adequate tap targets.
+  Verify desktop links, dropdowns, and active states, plus the mobile menu and its appearance control.
+  Check narrow desktop widths where links may wrap and 360 px where menus must remain usable without overflow.
+- Default to one column across the content area for separately routed collection details. Stack heading,
+  media, fields, body and actions, preserve the back link, and use a split layout only when requested.
+  Apply the same approach to standalone page-entry details when the design calls for it. Keep inline
+  FAQ answers and testimonials in their existing list when the snapshot supplies them as inline content.
+- For a site-wide change, check all available routes for overflow and spacing outliers. Inspect representative
+  home, inner, collection, empty category, entry, and form pages visually at desktop and 360 px in light
+  and dark. Verify real link destinations and keyboard interaction as well as appearance.
+- Run the starter’s build, route and content checks on the selected template and on the default when changing
+  shared behavior. Record the site, package and version, routes or counts, widths, and any remaining notes.
+  Separate browser observations from automated route and content checks in the handoff.

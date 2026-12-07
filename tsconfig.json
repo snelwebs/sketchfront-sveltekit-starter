@@ -2,6 +2,7 @@
   "extends": "$app/tsconfig",
   "include": [
     "src",
+    "templates",
     "*"
   ],
   "exclude": [
@@ -20,6 +21,12 @@
       ],
       "#lib/*": [
         "./src/lib/*"
+      ],
+      "@sketchfront/sveltekit": [
+        "./src/lib/templates/api.ts"
+      ],
+      "@sketchfront/template": [
+        "./src/lib/templates/default.ts"
       ]
     }
   }

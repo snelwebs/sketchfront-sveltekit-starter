@@ -10,7 +10,9 @@
     "check": "node scripts/check-site.mjs",
     "check:content": "node scripts/check-content.mjs",
     "contract": "node scripts/layout-contract.mjs",
-    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "check:template": "node scripts/check-template.mjs",
+    "template:copy": "node scripts/copy-template.mjs"
   },
   "engines": {
     "node": ">=22.17"

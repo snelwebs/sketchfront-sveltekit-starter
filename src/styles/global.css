@@ -385,3 +385,8 @@ p { margin: 0 0 1em; }
   font-size: 0.75rem; font-weight: 500; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .sf-badge::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--primary, currentColor); }
 @media print { .sf-badge { display: none; } }
+
+/* The appearance control of a template package (AppearanceSelect.svelte), at the end of the menu. */
+.appearance-select { font: inherit; font-size: 0.875rem; min-height: 2.75rem; padding: 0.4rem 0.6rem; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: calc(var(--radius) / 2); }
+@media (min-width: 861px) { .nav { display: flex; align-items: center; gap: 0.75rem; } }
+@media (max-width: 860px) { .nav .appearance-select { margin-top: 0.75rem; } }
