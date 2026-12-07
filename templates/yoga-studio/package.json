@@ -1,0 +1,10 @@
+{
+  "name": "@sketchfront/sveltekit-yoga-studio",
+  "version": "1.0.0",
+  "description": "Yoga Studio, an editorial yoga and wellness template for the Sketchfront SvelteKit starter.",
+  "type": "module",
+  "files": ["template.ts", "styles.css", "section-contracts.json", "sections", "collections", "README.md"],
+  "exports": { "./package.json": "./package.json" },
+  "peerDependencies": { "@sveltejs/kit": "^3.2.0", "svelte": "^5.57.0" },
+  "sketchfront": { "framework": "sveltekit", "templateApi": 1, "businessType": "yoga", "label": "Yoga Studio" }
+}

@@ -89,12 +89,19 @@ src/
       collections/        the collection designs by family, and the registry (index.ts)
       parts/              Heading, Rich (formatted text), Buttons, Facts, Photo, Card, Banner, PhotoFrame, Badge
       CmsForm.svelte      the website's forms
+      AppearanceSelect.svelte   the Light/Dark control of a template package
+    templates/            template packages: types.ts (the interface), api.ts (what packages import), active.ts,
+                          default.ts (no package)
     server/               build time only: view.ts (everything one address needs), snapshot.ts, env.ts, forms.ts,
                           metadata.ts, seo-files.ts
     shared/               used by both: content.ts (texts, photos, links, safe HTML), types.ts, theme.ts, footer-data.ts
   styles/global.css       all styles (plain CSS, the website's colours and fonts as CSS variables)
 scripts/
   fetch-snapshot.mjs, check-site.mjs, check-content.mjs, layout-contract.mjs
+  template-selection.mjs, check-template.mjs, copy-template.mjs
+templates/
+  yoga-studio/            a template package (docs/TEMPLATE_PACKAGES.md)
+sketchfront.template.json the selected template package and local palette overrides (optional)
 ```
 
 The components never read `snapshot/`: they display a **View**, gathered at build time by `src/lib/server/view.ts`,
@@ -189,6 +196,32 @@ nothing the owner wrote goes missing; a list section without items (testimonials
 `npm run check:content` compares every built page with the snapshot and fails when content is missing. Design rules,
 the contract format, page and collection layouts and a checklist: **[docs/TEMPLATE_GUIDE.md](docs/TEMPLATE_GUIDE.md)**.
 Instructions for AI agents: [AGENTS.md](AGENTS.md).
+
+## Template packages
+
+A **template package** gives the whole site another design without changing the content: section components,
+collection list designs, their contracts and a stylesheet, in `templates/<name>/`. Select one in
+`sketchfront.template.json`; the same file can override single CMS colours:
+
+```json
+{
+  "template": "./templates/yoga-studio",
+  "theme": { "primary": "#315C4C", "baseBackground": "light" }
+}
+```
+
+| | |
+|---|---|
+| Included | **Yoga Studio** (`./templates/yoga-studio`): arched-photo hero, alternating service rows, ruled steps, featured quote, portrait cards, editorial blog index, Light/Dark control |
+| Default | Omit `template` (or `"default"`, or no file): the starter's own components |
+| One-off | `SKETCHFRONT_TEMPLATE=./templates/yoga-studio npm run dev -- --port 5174` |
+| Resolution | Your `BY_LAYOUT`, then the package (layout name, mapped variant, section type), then the starter's variant, type, generic |
+| Contracts | `templates/<name>/section-contracts.json`; the build stops for a package section without one |
+| Check | `npm run check:template`: every package with routes, content, sparse content, palette and contract checks |
+| Copy | `npm run template:copy -- ./templates/yoga-studio ./templates/my-studio` |
+
+`npm run dev` restarts with a changed selection file (a plugin in `vite.config.ts`). Selection, previews, palette, install, copy and how to make a package:
+**[docs/TEMPLATE_PACKAGES.md](docs/TEMPLATE_PACKAGES.md)**.
 
 ## Static site, or a server
 

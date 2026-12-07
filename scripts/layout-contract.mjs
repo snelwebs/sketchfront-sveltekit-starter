@@ -114,3 +114,20 @@ if (!mine.length) {
   console.log(`  no template for ${name ?? type} of its own: the section type's template renders it (and the extras show what it leaves out).`);
   console.log('  To add one: docs/TEMPLATE_GUIDE.md, section 3.');
 }
+
+// ─── The selected template package (Angular, Nuxt, SvelteKit: sketchfront.template.json, docs/TEMPLATE_PACKAGES.md) ───────────
+if (existsSync(path.join(ROOT, 'scripts/template-selection.mjs'))) {
+  const { selectedTemplate } = await import('./template-selection.mjs');
+  let selection = null;
+  try { selection = selectedTemplate(); } catch (error) { console.log(`\nTemplate package: ${error.message}`); }
+  if (selection) {
+    const { manifest, folder } = selection;
+    const packaged = Object.entries((await read(path.join(folder, 'section-contracts.json'))) ?? {}).filter(([k]) => k[0] !== '$');
+    const layoutType = Object.entries(contracts?.sections ?? {}).find(([, layouts]) => name && layouts[name])?.[0];
+    // The package's first match, as registry.ts chooses: layout name, mapped variant, section type.
+    const match = [name, variant, layoutType ?? type].map((key) => key && packaged.find(([k]) => k === key)).find(Boolean);
+    console.log(`\nTemplate package ${manifest.name}@${manifest.version}:`);
+    if (match) console.log(`  ${match[0]}: shows ${words(match[1].section)}; items ${words(match[1].items)}; left out without ${words(match[1].requiresAny)} (used instead of the starter's)`);
+    else console.log(`  no component for ${name ?? type}: the starter's renders it.`);
+  }
+}

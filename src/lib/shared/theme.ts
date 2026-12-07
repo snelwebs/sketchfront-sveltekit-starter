@@ -16,6 +16,7 @@ export function themeCss(settings: Json): string {
   --primary: ${value(c.primary, '#0f172a')};
   --secondary: ${value(c.secondary, '#64748b')};
   --accent: ${value(c.accent, '#6366f1')};
+  --warning: ${value(c.warning, '#d97706')};
   --success: ${value(c.success, '#10b981')};
   --error: ${value(c.error, '#dc2626')};
   --neutral: ${value(c.neutralGray, '#64748b')};
