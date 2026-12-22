@@ -261,3 +261,7 @@ locally and on every host.
 - Google Fonts load from Google: self-host them if your privacy policy requires it.
 - Forms post to the Sketchfront website: messages arrive in its admin panel.
 - The site is as fresh as its last build.
+
+## Licence
+
+MIT: you may use, change and share your copy, also for client websites. See [LICENSE](LICENSE).

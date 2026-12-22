@@ -1,5 +1,6 @@
 {
   "name": "sketchfront-sveltekit-starter",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {
