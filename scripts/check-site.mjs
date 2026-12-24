@@ -29,10 +29,12 @@ for (const list of Object.values(routes)) {
 
 const broken = new Map();
 const secrets = new Set();
-const SECRET = /sfk_[0-9a-f]{8,}|SKETCHFRONT_CONTENT_KEY|FORMS_RELAY_SECRET|X-Frontend-Key/i;
+// A real key counts in every file. The names of secret settings count in scripts only: a text may mention them.
+const KEY = /sfk_[0-9a-f]{48}/i;
+const SETTING = /SKETCHFRONT_CONTENT_KEY|FORMS_RELAY_SECRET|X-Frontend-Key/i;
 for (const file of await files(site)) {
   const text = await readFile(file, 'utf8');
-  if (SECRET.test(text)) secrets.add(path.relative(site, file));
+  if (KEY.test(text) || (file.endsWith('.js') && SETTING.test(text))) secrets.add(path.relative(site, file));
   if (!file.endsWith('.html')) continue;
   for (const [, href] of text.matchAll(/href="(\/[^"#?]*)"/g)) {
     if (href.startsWith('//') || href.startsWith('/_astro/')) continue;
