@@ -39,12 +39,12 @@
     <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
     <nav class="nav" aria-label="Main">
       <ul>
-        {#each items as item (item.address)}
+        {#each items as item, i (i)}
           <li class={item.children.length ? 'has-children' : undefined}>
             <a href={pageHref(item.address)} aria-current={item.address === current ? 'page' : undefined}>{item.title}</a>
             {#if item.children.length}
               <ul>
-                {#each item.children as child (child.address)}
+                {#each item.children as child, j (j)}
                   <li><a href={pageHref(child.address)} aria-current={child.address === current ? 'page' : undefined}>{child.title}</a></li>
                 {/each}
               </ul>
