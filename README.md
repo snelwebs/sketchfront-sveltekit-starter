@@ -262,6 +262,17 @@ locally and on every host.
 - Forms post to the Sketchfront website: messages arrive in its admin panel.
 - The site is as fresh as its last build.
 
+## AI skills
+
+The starter includes skills for AI coding assistants in `.agents/skills/`: `sketchfront-design`, `design-section`,
+`create-template-package` and `review-template`. Codex, Mistral Vibe and Cursor read that folder; Claude Code reads the
+links in `.claude/skills/`. Mistral Vibe loads them once you trust the project folder. Ask for what you need ("design a
+new testimonials section"), or name a skill. With another assistant, ask it to read `AGENTS.md` first.
+
+On Windows, turn on Developer Mode and run `git config --global core.symlinks true` before you clone, or copy
+`.agents/skills` to `.claude/skills`. `sketchfront-design` is adapted from other authors' work; its `NOTICE.md` has the
+sources and licences.
+
 ## Licence
 
 MIT: you may use, change and share your copy, also for client websites. See [LICENSE](LICENSE).
